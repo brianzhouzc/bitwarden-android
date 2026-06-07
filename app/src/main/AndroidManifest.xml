@@ -148,6 +148,23 @@
             android:noHistory="true"
             android:theme="@android:style/Theme.NoDisplay" />
 
+        <!--
+        Handles the long-press action for the app's Quick Settings tiles. Without this, long-press
+        falls back to the OS "App Info" screen. Instead, every tile opens the app to the vault
+        (handled in QuickSettingsTilePreferencesActivity).
+        -->
+        <activity
+            android:name=".QuickSettingsTilePreferencesActivity"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".AutofillCallbackActivity"
             android:exported="true"
