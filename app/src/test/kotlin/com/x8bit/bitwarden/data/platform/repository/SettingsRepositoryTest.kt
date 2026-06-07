@@ -1120,6 +1120,23 @@ class SettingsRepositoryTest {
         }
 
     @Test
+    fun `isQuickTilesHoldToOpenVaultEnabled should default to true when unset`() {
+        fakeSettingsDiskSource.isQuickTilesHoldToOpenVaultEnabled = null
+        assertTrue(settingsRepository.isQuickTilesHoldToOpenVaultEnabled)
+    }
+
+    @Test
+    fun `isQuickTilesHoldToOpenVaultEnabled property should update SettingsDiskSource`() {
+        settingsRepository.isQuickTilesHoldToOpenVaultEnabled = false
+        assertEquals(false, fakeSettingsDiskSource.isQuickTilesHoldToOpenVaultEnabled)
+        assertFalse(settingsRepository.isQuickTilesHoldToOpenVaultEnabled)
+
+        settingsRepository.isQuickTilesHoldToOpenVaultEnabled = true
+        assertEquals(true, fakeSettingsDiskSource.isQuickTilesHoldToOpenVaultEnabled)
+        assertTrue(settingsRepository.isQuickTilesHoldToOpenVaultEnabled)
+    }
+
+    @Test
     fun `hasShownAccessibilityDisclaimerFlow should emit changes from SettingsDiskSource`() =
         runTest {
             fakeSettingsDiskSource.hasShownAccessibilityDisclaimer = null

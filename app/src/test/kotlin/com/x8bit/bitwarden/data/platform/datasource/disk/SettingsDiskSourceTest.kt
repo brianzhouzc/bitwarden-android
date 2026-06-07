@@ -1219,6 +1219,36 @@ class SettingsDiskSourceTest {
     }
 
     @Test
+    fun `get isQuickTilesHoldToOpenVaultEnabled should pull from SharedPreferences`() {
+        val key = "bwPreferencesStorage:quickTilesHoldToOpenVaultEnabled"
+        val isEnabled = false
+        fakeSharedPreferences.edit {
+            putBoolean(key, isEnabled)
+        }
+        val actual = settingsDiskSource.isQuickTilesHoldToOpenVaultEnabled
+        assertEquals(isEnabled, actual)
+    }
+
+    @Test
+    fun `set isQuickTilesHoldToOpenVaultEnabled non-null should update SharedPreferences`() {
+        val key = "bwPreferencesStorage:quickTilesHoldToOpenVaultEnabled"
+        val isEnabled = false
+        settingsDiskSource.isQuickTilesHoldToOpenVaultEnabled = isEnabled
+        val actual = fakeSharedPreferences.getBoolean(key, true)
+        assertEquals(isEnabled, actual)
+    }
+
+    @Test
+    fun `set isQuickTilesHoldToOpenVaultEnabled null should clear SharedPreferences`() {
+        val key = "bwPreferencesStorage:quickTilesHoldToOpenVaultEnabled"
+        fakeSharedPreferences.edit {
+            putBoolean(key, true)
+        }
+        settingsDiskSource.isQuickTilesHoldToOpenVaultEnabled = null
+        assertFalse(fakeSharedPreferences.contains(key))
+    }
+
+    @Test
     fun `storeClearClipboardFrequency should update SharedPreferences`() {
         val clearClipboardBaseKey = "bwPreferencesStorage:clearClipboard"
         val mockUserId = "mockUserId"

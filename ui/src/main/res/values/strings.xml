@@ -578,6 +578,8 @@ select Add TOTP to store the key safely</string>
     <string name="generic_error_message">We were unable to process your request. Please try again or contact us.</string>
     <string name="allow_screen_capture">Allow screen capture</string>
     <string name="are_you_sure_you_want_to_enable_screen_capture">Are you sure you want to turn on screen capture?</string>
+    <string name="hold_to_open_vault">Hold to open vault</string>
+    <string name="press_and_hold_a_quick_settings_tile_to_open_your_vault">Press and hold a Bitwarden Quick Settings tile to open your vault.</string>
     <string name="log_in_requested">Login requested</string>
     <string name="are_you_trying_to_log_in">Are you trying to log in?</string>
     <string name="log_in_attempt_by_x_on_y">Login attempt by %1$s on %2$s</string>

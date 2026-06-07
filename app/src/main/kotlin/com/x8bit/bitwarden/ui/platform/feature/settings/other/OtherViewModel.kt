@@ -42,6 +42,7 @@ class OtherViewModel @Inject constructor(
         ?: OtherState(
             isPreAuth = savedStateHandle.toOtherArgs().isPreAuth,
             allowScreenCapture = settingsRepo.isScreenCaptureAllowed,
+            isQuickTilesHoldToOpenVaultEnabled = settingsRepo.isQuickTilesHoldToOpenVaultEnabled,
             allowSyncOnRefresh = settingsRepo.getPullToRefreshEnabledFlow().value,
             clearClipboardFrequency = settingsRepo.clearClipboardFrequency,
             lastSyncTime = settingsRepo
@@ -72,6 +73,9 @@ class OtherViewModel @Inject constructor(
 
     override fun handleAction(action: OtherAction): Unit = when (action) {
         is OtherAction.AllowScreenCaptureToggle -> handleAllowScreenCaptureToggled(action)
+        is OtherAction.QuickTilesHoldToOpenVaultToggle -> {
+            handleQuickTilesHoldToOpenVaultToggled(action)
+        }
         is OtherAction.AllowSyncToggle -> handleAllowSyncToggled(action)
         OtherAction.BackClick -> handleBackClicked()
         is OtherAction.ClearClipboardFrequencyChange -> handleClearClipboardFrequencyChanged(action)
@@ -91,6 +95,13 @@ class OtherViewModel @Inject constructor(
     private fun handleAllowScreenCaptureToggled(action: OtherAction.AllowScreenCaptureToggle) {
         settingsRepo.isScreenCaptureAllowed = action.isScreenCaptureEnabled
         mutableStateFlow.update { it.copy(allowScreenCapture = action.isScreenCaptureEnabled) }
+    }
+
+    private fun handleQuickTilesHoldToOpenVaultToggled(
+        action: OtherAction.QuickTilesHoldToOpenVaultToggle,
+    ) {
+        settingsRepo.isQuickTilesHoldToOpenVaultEnabled = action.isEnabled
+        mutableStateFlow.update { it.copy(isQuickTilesHoldToOpenVaultEnabled = action.isEnabled) }
     }
 
     private fun handleAllowSyncToggled(action: OtherAction.AllowSyncToggle) {
@@ -168,6 +179,7 @@ class OtherViewModel @Inject constructor(
 data class OtherState(
     val isPreAuth: Boolean,
     val allowScreenCapture: Boolean,
+    val isQuickTilesHoldToOpenVaultEnabled: Boolean,
     val allowSyncOnRefresh: Boolean,
     val clearClipboardFrequency: ClearClipboardFrequency,
     val lastSyncTime: String,
@@ -236,6 +248,13 @@ sealed class OtherAction {
      */
     data class AllowScreenCaptureToggle(
         val isScreenCaptureEnabled: Boolean,
+    ) : OtherAction()
+
+    /**
+     * Indicates that the user toggled the "hold tile to open vault" switch to [isEnabled].
+     */
+    data class QuickTilesHoldToOpenVaultToggle(
+        val isEnabled: Boolean,
     ) : OtherAction()
 
     /**

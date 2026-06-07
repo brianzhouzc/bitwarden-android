@@ -30,6 +30,7 @@ private const val DISABLE_AUTO_TOTP_COPY_KEY = "disableAutoTotpCopy"
 private const val DISABLE_AUTOFILL_SAVE_PROMPT_KEY = "autofillDisableSavePrompt"
 private const val DISABLE_ICON_LOADING_KEY = "disableFavicon"
 private const val SCREEN_CAPTURE_ALLOW_KEY = "screenCaptureAllowed"
+private const val QUICK_TILES_HOLD_TO_OPEN_VAULT_KEY = "quickTilesHoldToOpenVaultEnabled"
 private const val SYSTEM_BIOMETRIC_INTEGRITY_SOURCE_KEY = "biometricIntegritySource"
 private const val ACCOUNT_BIOMETRIC_INTEGRITY_VALID_KEY = "accountBiometricIntegrityValid"
 private const val CRASH_LOGGING_ENABLED_KEY = "crashLoggingEnabled"
@@ -160,6 +161,12 @@ class SettingsDiskSourceImpl(
 
     override val screenCaptureAllowedFlow: Flow<Boolean?>
         get() = mutableScreenCaptureAllowedFlow.onSubscription { emit(screenCaptureAllowed) }
+
+    override var isQuickTilesHoldToOpenVaultEnabled: Boolean?
+        get() = getBoolean(key = QUICK_TILES_HOLD_TO_OPEN_VAULT_KEY)
+        set(value) {
+            putBoolean(key = QUICK_TILES_HOLD_TO_OPEN_VAULT_KEY, value = value)
+        }
 
     override var initialAutofillDialogShown: Boolean?
         get() = getBoolean(key = INITIAL_AUTOFILL_DIALOG_SHOWN)

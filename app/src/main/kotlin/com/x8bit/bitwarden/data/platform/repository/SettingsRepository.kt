@@ -188,6 +188,11 @@ interface SettingsRepository : FlightRecorderManager {
     val isScreenCaptureAllowedStateFlow: StateFlow<Boolean>
 
     /**
+     * Whether long-pressing ("holding") one of the app's Quick Settings tiles opens the vault.
+     */
+    var isQuickTilesHoldToOpenVaultEnabled: Boolean
+
+    /**
      * Whether the accessibility disclaimer has been displayed to the user.
      */
     val hasShownAccessibilityDisclaimerFlow: StateFlow<Boolean>

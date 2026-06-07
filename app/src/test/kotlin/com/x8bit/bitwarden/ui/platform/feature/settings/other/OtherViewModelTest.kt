@@ -45,6 +45,8 @@ class OtherViewModelTest : BaseViewModelTest() {
         every { isScreenCaptureAllowedStateFlow } returns mutableScreenCaptureAllowedStateFlow
         every { isScreenCaptureAllowed } answers { mutableScreenCaptureAllowedStateFlow.value }
         every { isScreenCaptureAllowed = any() } just runs
+        every { isQuickTilesHoldToOpenVaultEnabled } returns false
+        every { isQuickTilesHoldToOpenVaultEnabled = any() } just runs
     }
     private val vaultRepository = mockk<VaultRepository>()
     private val networkConnectionManager = mockk<NetworkConnectionManager> {
@@ -96,6 +98,28 @@ class OtherViewModelTest : BaseViewModelTest() {
             viewModel.stateFlow.test {
                 assertEquals(
                     DEFAULT_STATE.copy(allowScreenCapture = true),
+                    awaitItem(),
+                )
+            }
+        }
+
+    @Suppress("MaxLineLength")
+    @Test
+    fun `on QuickTilesHoldToOpenVaultToggle should update value in state and SettingsRepository`() =
+        runTest {
+            val viewModel = createViewModel()
+
+            viewModel.trySendAction(
+                OtherAction.QuickTilesHoldToOpenVaultToggle(isEnabled = true),
+            )
+
+            verify(exactly = 1) {
+                settingsRepository.isQuickTilesHoldToOpenVaultEnabled = true
+            }
+
+            viewModel.stateFlow.test {
+                assertEquals(
+                    DEFAULT_STATE.copy(isQuickTilesHoldToOpenVaultEnabled = true),
                     awaitItem(),
                 )
             }
@@ -234,6 +258,7 @@ class OtherViewModelTest : BaseViewModelTest() {
 private val DEFAULT_STATE = OtherState(
     isPreAuth = false,
     allowScreenCapture = false,
+    isQuickTilesHoldToOpenVaultEnabled = false,
     allowSyncOnRefresh = false,
     clearClipboardFrequency = ClearClipboardFrequency.NEVER,
     lastSyncTime = "Oct 26, 2023, 12:00\u202FPM",

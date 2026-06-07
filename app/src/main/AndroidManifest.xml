@@ -149,9 +149,10 @@
             android:theme="@android:style/Theme.NoDisplay" />
 
         <!--
-        Handles the long-press action for the app's Quick Settings tiles. Without this, long-press
-        falls back to the OS "App Info" screen. Instead, every tile opens the app to the vault
-        (handled in QuickSettingsTilePreferencesActivity).
+        Handles the long-press action for the app's Quick Settings tiles. By default long-press
+        would fall back to the OS "App Info" screen; instead, when the "hold to open vault" setting
+        is enabled, every tile opens the app to the vault (handled in
+        QuickSettingsTilePreferencesActivity).
         -->
         <activity
             android:name=".QuickSettingsTilePreferencesActivity"

@@ -36,6 +36,12 @@ interface SettingsDiskSource : FlightRecorderDiskSource {
     val screenCaptureAllowedFlow: Flow<Boolean?>
 
     /**
+     * The currently persisted setting for whether holding (long-pressing) a Quick Settings tile
+     * opens the vault (or `null` if not set).
+     */
+    var isQuickTilesHoldToOpenVaultEnabled: Boolean?
+
+    /**
      * Has the initial autofill dialog been shown to the user.
      */
     var initialAutofillDialogShown: Boolean?

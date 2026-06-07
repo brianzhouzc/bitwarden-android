@@ -80,6 +80,17 @@ class OtherScreenTest : BitwardenComposeTest() {
     }
 
     @Test
+    fun `on hold to open vault toggle should send QuickTilesHoldToOpenVaultToggle`() {
+        composeTestRule
+            .onNodeWithText("Hold to open vault")
+            .performScrollTo()
+            .performClick()
+        verify {
+            viewModel.trySendAction(OtherAction.QuickTilesHoldToOpenVaultToggle(isEnabled = true))
+        }
+    }
+
+    @Test
     fun `on back click should send BackClick`() {
         composeTestRule.onNodeWithContentDescription("Back").performClick()
         verify { viewModel.trySendAction(OtherAction.BackClick) }
@@ -200,6 +211,7 @@ class OtherScreenTest : BitwardenComposeTest() {
 private val DEFAULT_STATE = OtherState(
     isPreAuth = false,
     allowScreenCapture = false,
+    isQuickTilesHoldToOpenVaultEnabled = false,
     allowSyncOnRefresh = false,
     clearClipboardFrequency = ClearClipboardFrequency.NEVER,
     lastSyncTime = "5/14/2023 4:52 PM",

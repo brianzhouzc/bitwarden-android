@@ -99,6 +99,9 @@ fun OtherScreen(
             onClipboardFrequencyChange = {
                 viewModel.trySendAction(OtherAction.ClearClipboardFrequencyChange(it))
             },
+            onHoldToOpenVaultChange = {
+                viewModel.trySendAction(OtherAction.QuickTilesHoldToOpenVaultToggle(it))
+            },
             onScreenCaptureChange = {
                 viewModel.trySendAction(OtherAction.AllowScreenCaptureToggle(it))
             },
@@ -114,6 +117,7 @@ private fun OtherContent(
     onEnableSyncCheckChange: (Boolean) -> Unit,
     onSyncClick: () -> Unit,
     onClipboardFrequencyChange: (ClearClipboardFrequency) -> Unit,
+    onHoldToOpenVaultChange: (Boolean) -> Unit,
     onScreenCaptureChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -184,6 +188,22 @@ private fun OtherContent(
 
             Spacer(modifier = Modifier.height(height = 8.dp))
         }
+
+        BitwardenSwitch(
+            label = stringResource(id = BitwardenString.hold_to_open_vault),
+            supportingText = stringResource(
+                id = BitwardenString.press_and_hold_a_quick_settings_tile_to_open_your_vault,
+            ),
+            isChecked = state.isQuickTilesHoldToOpenVaultEnabled,
+            onCheckedChange = onHoldToOpenVaultChange,
+            cardStyle = CardStyle.Full,
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag(tag = "HoldToOpenVaultSwitch")
+                .standardHorizontalMargin(),
+        )
+
+        Spacer(modifier = Modifier.height(height = 8.dp))
 
         ScreenCaptureRow(
             currentValue = state.allowScreenCapture,

@@ -78,6 +78,7 @@ class FakeSettingsDiskSource(
     private var storedHasUserLoggedInOrCreatedAccount: Boolean? = null
     private var storedInitialAutofillDialogShown: Boolean? = null
     private var storedScreenCaptureAllowed: Boolean? = null
+    private var storedIsQuickTilesHoldToOpenVaultEnabled: Boolean? = null
     private var storedSystemBiometricIntegritySource: String? = null
     private val storedAccountBiometricIntegrityValidity = mutableMapOf<String, Boolean?>()
     private val storedAppResumeScreenData = mutableMapOf<String, String?>()
@@ -186,6 +187,12 @@ class FakeSettingsDiskSource(
 
     override val screenCaptureAllowedFlow: Flow<Boolean?>
         get() = mutableScreenCaptureAllowedFlow.onSubscription { emit(screenCaptureAllowed) }
+
+    override var isQuickTilesHoldToOpenVaultEnabled: Boolean?
+        get() = storedIsQuickTilesHoldToOpenVaultEnabled
+        set(value) {
+            storedIsQuickTilesHoldToOpenVaultEnabled = value
+        }
 
     override var systemBiometricIntegritySource: String?
         get() = storedSystemBiometricIntegritySource

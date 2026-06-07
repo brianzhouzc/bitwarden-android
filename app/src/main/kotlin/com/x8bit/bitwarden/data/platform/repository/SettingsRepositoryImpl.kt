@@ -42,6 +42,7 @@ import java.time.Instant
 import javax.crypto.Cipher
 
 private val DEFAULT_IS_SCREEN_CAPTURE_ALLOWED = BuildConfig.DEBUG
+private const val DEFAULT_IS_QUICK_TILES_HOLD_TO_OPEN_VAULT_ENABLED = true
 
 /**
  * Primary implementation of [SettingsRepository].
@@ -371,6 +372,13 @@ class SettingsRepositoryImpl(
                 started = SharingStarted.Lazily,
                 initialValue = isScreenCaptureAllowed,
             )
+
+    override var isQuickTilesHoldToOpenVaultEnabled: Boolean
+        get() = settingsDiskSource.isQuickTilesHoldToOpenVaultEnabled
+            ?: DEFAULT_IS_QUICK_TILES_HOLD_TO_OPEN_VAULT_ENABLED
+        set(value) {
+            settingsDiskSource.isQuickTilesHoldToOpenVaultEnabled = value
+        }
 
     override val hasShownAccessibilityDisclaimerFlow: StateFlow<Boolean>
         get() = settingsDiskSource
